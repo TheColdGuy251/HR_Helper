@@ -73,6 +73,7 @@ function FlowEditor() {
           <Background />
           <Controls />
         </ReactFlow>
+
       </div>
       <SettingsPanel />
     </div>

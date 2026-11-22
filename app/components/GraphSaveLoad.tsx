@@ -12,6 +12,7 @@ const btnStyle: React.CSSProperties = {
   cursor: "pointer",
   fontSize: 14,
   boxShadow: "0 1px 3px rgba(0,0,0,0.15)",
+  width: "100%",
 };
 
 export function GraphSaveLoad() {
@@ -57,12 +58,12 @@ export function GraphSaveLoad() {
   };
 
   return (
-    <div style={{ display: "flex", gap: 8 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <button style={btnStyle} onClick={handleSave}>
-        Сохранить граф
+        Сохранить
       </button>
       <button style={btnStyle} onClick={handleLoadClick}>
-        Загрузить граф
+        Загрузить
       </button>
       <input
         ref={fileInputRef}

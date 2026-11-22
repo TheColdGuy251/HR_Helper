@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react"; // Иконки для сворачивания
 import { NodeType } from "@/app/types";
+import { GraphSaveLoad } from "@/components/GraphSaveLoad";
 
 // Для примера мы создаем структуру каталогов. 
 // Позже вы с Игорем сможете добавить сюда сколько угодно узлов.
@@ -67,6 +68,8 @@ export default function Sidebar() {
     condition: true,
   });
 
+  const [fileOpen, setFileOpen] = useState(false);
+
   const toggleGroup = (type: string) => {
     setOpenGroups((prev) => ({ ...prev, [type]: !prev[type] }));
   };
@@ -80,6 +83,24 @@ export default function Sidebar() {
 
   return (
     <aside className="w-64 bg-[#f8f9fa] border-r border-gray-200 h-full flex flex-col z-10 shadow-sm">
+            <div className="border-b border-gray-200">
+        <button
+          onClick={() => setFileOpen((o) => !o)}
+          className="w-full flex items-center gap-2 px-4 py-3 bg-white hover:bg-gray-100 transition text-left"
+        >
+          {fileOpen ? (
+            <ChevronDown size={14} className="text-gray-400" />
+          ) : (
+            <ChevronRight size={14} className="text-gray-400" />
+          )}
+          <span className="text-sm font-semibold text-gray-700">Файл</span>
+        </button>
+        {fileOpen && (
+          <div className="px-4 pb-3 pt-1 bg-white">
+            <GraphSaveLoad />
+          </div>
+        )}
+      </div>
       <div className="p-4 border-b border-gray-200 bg-white">
         <h2 className="text-base font-bold text-gray-800">Элементы</h2>
         <p className="text-xs text-gray-500 mt-1">Перетащите на холст</p>
